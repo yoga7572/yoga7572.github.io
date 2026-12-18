@@ -2,7 +2,7 @@
 <html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>小羊 · yoga7572</title>
 <meta name="description" content="小羊的开源笔记。记录 AI 开发工具、会话观测和 API 网关里的具体问题。">
-<link rel="icon" href="avatar.jpg">
+<link rel="icon" href="lamb.png">
 <style>
 @font-face{font-family:Jersey;src:url(jersey.woff2)}
 :root{--ink:#151515;--paper:#fff;--faint:#bcbcbc;--muted:#585858}
@@ -13,16 +13,16 @@ header,footer,nav,.line{display:flex;align-items:center;justify-content:space-be
 #sky{height:126px;overflow:hidden;position:relative}.horizon{height:9px;background:repeating-conic-gradient(var(--ink) 0 25%,transparent 0 50%) 0/6px 6px}
 .intro{display:grid;grid-template-columns:1fr 148px;align-items:center;gap:28px;margin:30px 0}
 h1{font:clamp(52px,10vw,94px)/.9 Jersey,monospace;letter-spacing:-.025em;margin:6px 0 14px}p{margin:8px 0}small,time,footer{color:var(--muted)}
-figure{margin:0;border:2px solid;padding:5px;box-shadow:5px 5px 0 var(--ink)}figure img{width:100%;display:block;filter:grayscale(1) contrast(1.4)}figure:hover img,figure:focus img{filter:none}
+figure:before{content:"LITTLE LAMB";display:block;color:var(--paper);background:var(--ink);font:16px Jersey,monospace;text-align:center;padding:2px}figure{margin:0;border:2px solid;padding:0;box-shadow:5px 5px 0 var(--ink)}figure img{width:100%;display:block;background:white}figure:hover img,figure:focus img{transform:translateY(-3px)}
 section{margin:28px 0}h2{margin:0 0 10px}article{border:2px solid;padding:16px 20px}article p{margin-bottom:0}summary{cursor:pointer;padding:11px 0;display:flex;gap:12px;align-items:baseline}summary:before{content:'+'}details[open] summary:before{content:'−'}summary time{margin-left:auto;white-space:nowrap}details{border-top:1px dashed var(--muted)}details p{margin:0 0 18px 22px}footer{border-top:2px solid var(--ink);padding-top:18px}
-@media(max-width:550px){body{padding:0 17px 25px;font-size:14px}.intro{grid-template-columns:1fr 82px;gap:12px;margin:22px 0}.intro p{grid-column:1/-1}.intro div{display:contents}figure{grid-column:2;grid-row:1/3}h1{margin:0}summary{gap:6px}summary time{font-size:11px}#sky{height:95px}nav{gap:6px}header b{font-size:24px}}
+@media(max-width:550px){body{padding:0 17px 25px;font-size:14px}.intro{grid-template-columns:1fr 103px;gap:12px;margin:22px 0}.intro p{grid-column:1/-1}.intro div{display:contents}.intro small{font-size:11px}figure{grid-column:2;grid-row:1/3}h1{margin:0}summary{gap:6px}summary time{font-size:11px}#sky{height:95px}nav{gap:6px}header b{font-size:24px}}
 </style>
 <header><b>yoga7572 / home</b><nav><label>天空 <select id="scene"><option value="61">小雨</option><option value="73">飘雪</option><option value="2">多云</option><option value="0">星夜</option><option value="-1">静止</option></select></label><button id="mode">夜间</button></nav></header>
 <div id="sky" aria-hidden="true"></div><div class="horizon"></div>
 <main>
 <div class="intro"><div><small>HELLO, WORLD / 你好，我是小羊</small><h1>yoga7572</h1>
 <p>我做 AI 开发工具和 API 网关。喜欢追着一个小问题往下查，直到能写出一个复现它的测试。</p></div>
-<figure tabindex="0"><img src="avatar.jpg" alt="蓝色背景的短发少年头像"></figure></div>
+<figure tabindex="0"><img src="lamb.png" alt="戴着小羊帽、双手托腮的像素小羊"></figure></div>
 <article><div class="line"><strong>现在在做 · Magpie</strong><a href="https://github.com/yoga7572">GitHub ↗</a></div>
 <p>一个主会话启动了几个子代理，今天到底用了多少 token？我在尝试从本地日志还原它们的关系，让每一笔用量都能追到对应的会话。</p></article>
 <section><h2>Open source / 01</h2>
