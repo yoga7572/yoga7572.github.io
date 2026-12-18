@@ -1,44 +1,155 @@
 <!doctype html>
-<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>小羊 · yoga7572</title>
-<meta name="description" content="小羊的开源笔记。记录 AI 开发工具、会话观测和 API 网关里的具体问题。">
-<link rel="icon" href="lamb.png">
-<style>
-@font-face{font-family:Jersey;src:url(jersey.woff2)}
-:root{--ink:#151515;--paper:#fff;--faint:#bcbcbc;--muted:#585858}
-:root[data-theme=dark]{--ink:#fafafa;--paper:#111;--faint:#555555;--muted:#bbbbbb}
-*{box-sizing:border-box}body{margin:auto;max-width:860px;padding:0 26px 32px;background:var(--paper);color:var(--ink);font:15px/1.7 ui-monospace,monospace}
-button,select,a{color:inherit;font:inherit}button,select{background:var(--paper);border:1.5px solid;padding:4px 9px;cursor:pointer}button:hover,a:hover,summary:hover{background:var(--ink);color:var(--paper)}a{text-underline-offset:4px}
-header,footer,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{padding:20px 0 10px;border-bottom:2px solid}header b,h2{font:30px Jersey,monospace}nav,footer,small,time{font-size:13px}
-#sky{height:126px;overflow:hidden;position:relative}.horizon{height:9px;background:repeating-conic-gradient(var(--ink) 0 25%,transparent 0 50%) 0/6px 6px}
-.intro{display:grid;grid-template-columns:1fr 148px;align-items:center;gap:28px;margin:30px 0}
-h1{font:clamp(52px,10vw,94px)/.9 Jersey,monospace;letter-spacing:-.025em;margin:6px 0 14px}p{margin:8px 0}small,time,footer{color:var(--muted)}
-figure:before{content:"LITTLE LAMB";display:block;color:var(--paper);background:var(--ink);font:16px Jersey,monospace;text-align:center;padding:2px}figure{margin:0;border:2px solid;padding:0;box-shadow:5px 5px 0 var(--ink)}figure img{width:100%;display:block;background:white}figure:hover img,figure:focus img{transform:translateY(-3px)}
-section{margin:28px 0}h2{margin:0 0 10px}article{border:2px solid;padding:16px 20px}article p{margin-bottom:0}summary{cursor:pointer;padding:11px 0;display:flex;gap:12px;align-items:baseline}summary:before{content:'+'}details[open] summary:before{content:'−'}summary time{margin-left:auto;white-space:nowrap}details{border-top:1px dashed var(--muted)}details p{margin:0 0 18px 22px}footer{border-top:2px solid var(--ink);padding-top:18px}
-@media(max-width:550px){body{padding:0 17px 25px;font-size:14px}.intro{grid-template-columns:1fr 103px;gap:12px;margin:22px 0}.intro p{grid-column:1/-1}.intro div{display:contents}.intro small{font-size:11px}figure{grid-column:2;grid-row:1/3}h1{margin:0}summary{gap:6px}summary time{font-size:11px}#sky{height:95px}nav{gap:6px}header b{font-size:24px}}
-</style>
-<header><b>yoga7572 / home</b><nav><label>天空 <select id="scene"><option value="61">小雨</option><option value="73">飘雪</option><option value="2">多云</option><option value="0">星夜</option><option value="-1">静止</option></select></label><button id="mode">夜间</button></nav></header>
-<div id="sky" aria-hidden="true"></div><div class="horizon"></div>
-<main>
-<div class="intro"><div><small>HELLO, WORLD / 你好，我是小羊</small><h1>yoga7572</h1>
-<p>我做 AI 开发工具和 API 网关。喜欢追着一个小问题往下查，直到能写出一个复现它的测试。</p></div>
-<figure tabindex="0"><img src="lamb.png" alt="戴着小羊帽、双手托腮的像素小羊"></figure></div>
-<article><div class="line"><strong>现在在做 · Magpie</strong><a href="https://github.com/yoga7572">GitHub ↗</a></div>
-<p>一个主会话启动了几个子代理，今天到底用了多少 token？我在尝试从本地日志还原它们的关系，让每一笔用量都能追到对应的会话。</p></article>
-<section><h2>Open source / 01</h2>
-<details open><summary>Magpie · 洞察<time>PR #1</time></summary><p>按子代理拆开请求次数、token 和费用，查清一轮任务的消耗分布。 <a href="https://github.com/vika2603/magpie-insights/pull/1">查看改动 ↗</a></p></details>
-<details><summary>Magpie · 上下文<time>PR #1 + #2</time></summary><p>持续写入时也能<a href="https://github.com/zrtzrt/magpie-context/pull/1">定期刷新索引</a>，并且能从日期目录里<a href="https://github.com/zrtzrt/magpie-context/pull/2">找到子线程</a>。</p></details>
-<details><summary>Magpie · Agent 办公室<time>PR #11</time></summary><p>会话换了日志文件，统计也要接得上。<a href="https://github.com/QingJ01/magpie-agent-office/pull/11">查看跨文件汇总 ↗</a></p></details>
-<details><summary>Midjourney Proxy<time>PR #105</time></summary><p>参数值里含有连字符时，解析器也要保留完整的值。<a href="https://github.com/trueai-org/midjourney-proxy/pull/105">查看已合并的修复 ↗</a></p></details>
-</section>
-<section><h2>Projects / 02</h2><nav><a href="https://github.com/yoga7572/simready-fixup">simready-fixup ↗</a><a href="https://github.com/yoga7572/otter-dash">otter-dash ↗</a><a href="https://github.com/yoga7572?tab=repositories">全部仓库 ↗</a></nav></section></main>
-<footer><span>小羊 / @yoga7572</span><span>Design &amp; sky by <a href="https://github.com/xinrui-z/xinrui-z.github.io">Xinrui Zhou</a></span></footer>
-<script src="weather.js"></script>
-<script>
-const sky=createWeather(document.querySelector('#sky')),scene=document.querySelector('#scene'),mode=document.querySelector('#mode');
-function theme(dark){document.documentElement.dataset.theme=dark?'dark':'light';mode.textContent=dark?'日间':'夜间'}
-theme(matchMedia('(prefers-color-scheme: dark)').matches);
-mode.onclick=()=>theme(document.documentElement.dataset.theme!=='dark');
-function change(){let code=Number(scene.value);sky.set({code:code<0?0:code,isDay:code!==0,windSpeed:10,windDir:265});sky.setActive(code>=0)}
-scene.onchange=change;change();
-</script></html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
+  <title>Little Lamb · yoga7572</title>
+  <meta name="description" content="小羊的像素小站 · AI 开发工具、开源项目与一片会变的天空">
+  <link rel="canonical" href="https://yoga7572.github.io/">
+  <meta property="og:title" content="Little Lamb · yoga7572">
+  <meta property="og:site_name" content="Little Lamb · yoga7572">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yoga7572.github.io/">
+  <meta property="og:description" content="小羊的像素小站 · AI 开发工具、开源项目与一片会变的天空">
+  <meta property="og:image" content="https://yoga7572.github.io/og.png">
+  <meta property="og:image:alt" content="小羊的像素小站 · AI 开发工具、开源项目与一片会变的天空">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="lamb.png">
+  <link rel="preload" href="fonts/silkscreen-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <main id="content" tabindex="-1">
+
+    <!-- ───────── Home ───────── -->
+    <div class="view home" data-route="">
+      <div class="sky" data-sky aria-hidden="true" hidden></div>
+      <header class="masthead" data-masthead></header>
+
+      <section class="hero">
+        <div class="hero-text">
+          <figure class="avatar" data-avatar></figure>
+          <p class="eyebrow">A personal index</p>
+          <h1>Hi, I’m Lamb.</h1>
+          <p class="intro">你好，我是小羊。我做 AI 开发工具和 API 网关，也会写小游戏。这里收着我的开源项目、修过的 bug 和一间像素厨房。</p>
+        </div>
+
+        <section class="now" aria-labelledby="now-title">
+          <div class="now-head">
+            <h2 id="now-title">Now</h2>
+            <span data-updated></span>
+          </div>
+          <dl class="facts" data-now></dl>
+        </section>
+      </section>
+
+      <figure class="timeline-figure">
+        <div class="figure-head">
+          <span class="fig-label">Timeline</span>
+          <span class="figure-rule" aria-hidden="true"></span>
+          <span class="fig-range">Oct 2026 → now</span>
+        </div>
+        <svg id="timeline" viewBox="0 0 900 400" role="group" aria-label="My timeline, from October 2026 to now. Use Tab to move through chapters, habits, and milestones."></svg>
+        <p class="tl-habits" hidden></p>
+        <ul class="tl-legend" aria-hidden="true">
+          <li><span class="key key-bar pat-1"></span>chapter</li>
+          <li><span class="key key-dash"></span>track</li>
+          <li><span class="key key-mark"></span>milestone</li>
+          <li class="tl-hint"><span class="by-hover">Hover over</span><span class="by-tap">Tap</span> anything for details.</li>
+        </ul>
+        <figcaption class="lens" id="lens">
+          <button class="lens-close" type="button" aria-label="Close">×</button>
+          <p class="lens-kicker">Up close</p>
+          <p class="lens-title">Hover over or tap the timeline.</p>
+          <p class="lens-meta"></p>
+          <ul class="lens-list" hidden></ul>
+          <a class="lens-more" href="#/" hidden></a>
+        </figcaption>
+      </figure>
+
+      <nav class="index" aria-label="Index">
+        <a href="#/about"><span class="cur" aria-hidden="true">&gt;</span><span class="name">About</span><span class="what">关于小羊</span></a>
+        <a href="#/reading"><span class="cur" aria-hidden="true">&gt;</span><span class="name">Projects</span><span class="what">项目与开源贡献</span></a>
+        <a href="#/kitchen"><span class="cur" aria-hidden="true">&gt;</span><span class="name">Kitchen</span><span class="what">点一道像素小菜</span></a>
+        <a href="#/work"><span class="cur" aria-hidden="true">&gt;</span><span class="name">Chapters</span><span class="what">开源时间线</span></a>
+        <a href="#/visitors"><span class="cur" aria-hidden="true">&gt;</span><span class="name">World</span><span class="what">旋转地球，换一片天空</span></a>
+      </nav>
+
+      <footer class="footer" data-social></footer>
+    </div>
+
+    <!-- ───────── About ───────── -->
+    <div class="view page" data-route="about" hidden>
+      <header class="masthead" data-masthead></header>
+      <p class="eyebrow">A little about me</p>
+      <h1>About</h1>
+      <div class="prose">
+        <p>我是小羊，在 GitHub 上叫 <a href="https://github.com/yoga7572">@yoga7572</a>。我做 AI 开发工具和 API 网关。</p>
+        <h2>One question</h2>
+        <p>一次任务分给几个子代理，最后总共花了多少？为了回答它，我从一条本地日志开始，跟着线程 ID 找到不同文件里的记录，再按会话逐项核对。</p>
+        <p>这些改动分散在 <a href="#/reading">Magpie 的三个插件</a>里。如果也遇到过类似的问题，欢迎在对应的 PR 里交流。</p>
+        <h2>After hours</h2>
+        <p>想休息一下？去<a href="#/kitchen">厨房</a>点碗馄饨，或者在<a href="#/visitors">地球</a>上挑一座城市，看那里现在是白天还是晚上。</p>
+        <p>本站改编自 <a href="https://github.com/xinrui-z/xinrui-z.github.io">Xinrui Zhou 的开源主页</a>。天气来自 <a href="https://open-meteo.com/">Open-Meteo</a>，不读取浏览器定位。</p>
+      </div>
+      <footer class="footer" data-social></footer>
+    </div>
+
+    <!-- ───────── Projects ───────── -->
+    <div class="view page wide" data-route="reading" hidden>
+      <header class="masthead" data-masthead></header>
+      <p class="eyebrow">Projects</p>
+      <h1>Projects</h1>
+      <p class="lede">从具体问题出发。每一条都可以点进仓库或 PR，看改动是怎样发生的。</p>
+      <div class="reading-list" data-reading-list></div>
+      <footer class="footer" data-social></footer>
+    </div>
+
+    <!-- ───────── Kitchen ───────── -->
+    <div class="view page wide" data-route="kitchen" hidden>
+      <header class="masthead" data-masthead></header>
+      <p class="eyebrow">Kitchen</p>
+      <h1>Pixel kitchen</h1>
+      <p class="lede">给小羊点一道菜，看看它怎么做。</p>
+      <div class="kitchen-grid" data-kitchen-list></div>
+      <footer class="footer" data-social></footer>
+    </div>
+
+    <!-- ───────── Chapters ───────── -->
+    <div class="view page" data-route="work" hidden>
+      <header class="masthead" data-masthead></header>
+      <p class="eyebrow">Chapters</p>
+      <h1>Chapters</h1>
+      <p class="lede">从最近的项目往回走。时间轴按仓库创建日或公开贡献日分段。</p>
+      <div data-chapters></div>
+      <footer class="footer" data-social></footer>
+    </div>
+
+    <!-- ───────── World ───────── -->
+    <div class="view page wide" data-route="visitors" hidden>
+      <header class="masthead" data-masthead></header>
+      <p class="eyebrow">World</p>
+      <h1>Weather globe</h1>
+      <p class="lede">拖动地球，选择城市。带着当地的天气回首页，看看小羊会不会撑伞。</p>
+      <div data-visitors></div>
+      <footer class="footer" data-social></footer>
+    </div>
+
+  </main>
+
+  <noscript><p>小羊的像素小站需要 JavaScript。<a href="https://github.com/yoga7572">前往 GitHub</a></p></noscript>
+  <script src="data.js"></script>
+  <script src="globe-land.js"></script>
+  <script src="globe.js"></script>
+  <script src="weather.js"></script>
+  <script src="stove.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
